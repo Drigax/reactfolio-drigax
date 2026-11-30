@@ -1,0 +1,39 @@
+@import "../../../data/styles.css";
+
+.article-card-date {
+	display: inline-block;
+	padding: 0.1rem 0.5rem;
+	background: var(--accent);
+	color: var(--ink);
+	font-family: var(--secondary-font);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.article-card-title {
+	margin: 0.8rem 0 0.5rem;
+	color: var(--primary-text-color);
+	font-family: var(--secondary-font);
+	font-size: 1.15rem;
+	font-weight: 900;
+	line-height: 1.3;
+}
+
+.article-card-description {
+	margin: 0;
+	color: var(--tertiary-text-color);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.article-card-link {
+	margin-top: 1rem;
+	color: var(--accent-text);
+	font-family: var(--secondary-font);
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}

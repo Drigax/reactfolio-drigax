@@ -1,0 +1,10 @@
+media/showreel/*.webp filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.mp4 filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.mov filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.webm filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.png filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.jpeg filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.mkv filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.m4v filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.gif filter=lfs diff=lfs merge=lfs -text
+media/showreel/*.jpg filter=lfs diff=lfs merge=lfs -text

@@ -1,36 +1,45 @@
 @import "../../../data/styles.css";
-.social,
-.email-wrapper {
-	display: flex;
-	padding-bottom: 20px;
+
+.socials {
+	list-style: none;
+	margin: 0;
+	padding: 0;
 }
 
-.social a,
-.email-wrapper a {
+.socials a {
+	color: var(--tertiary-text-color);
 	text-decoration: none;
+	transition: color 0.2s ease-in-out;
 }
 
-.social-icon {
-	font-size: 15px;
-	color: var(--tertiary-color);
+.socials a:hover,
+.socials a:focus-visible {
+	color: var(--green);
 }
 
-.social-text {
-	color: var(--tertiary-color);
-	padding-left: 30px;
-	margin-top: -20px;
-	font-weight: 600;
-	font-size: 14px;
+.socials-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
 }
 
-.email::before {
-	content: "";
-	display: block;
-	padding-top: 20px;
-	border-top: 3px solid #f4f4f5;
-	margin-top: 20px;
+.socials-row .socials-icon {
+	font-size: 1.5rem;
 }
 
-.email-wrapper {
-	padding-top: 20px;
+.socials-list li + li {
+	margin-top: 0.85rem;
+}
+
+.socials-list a {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.socials-list .socials-icon {
+	width: 1.1rem;
+	font-size: 1.1rem;
 }

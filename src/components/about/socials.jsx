@@ -2,119 +2,45 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import {
-	faTwitter,
 	faBluesky,
 	faGithub,
-	faLinkedin,
 	faInstagram,
+	faLinkedin,
 	faMastodon,
+	faTwitter,
 } from "@fortawesome/free-brands-svg-icons";
 
 import INFO from "../../data/user";
 
 import "./styles/socials.css";
 
-const Socials = () => {
-	return (
-		<div className="socials">
-			<div className="social">
-				<a href={INFO.socials.twitter} target="_blank" rel="noreferrer">
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faTwitter}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on Twitter</div>
-				</a>
-			</div>
+const SOCIALS = [
+	{ icon: faTwitter, href: INFO.socials.twitter, label: "Twitter" },
+	{ icon: faBluesky, href: INFO.socials.bluesky, label: "Bluesky" },
+	{ icon: faMastodon, href: INFO.socials.mastodon, label: "Mastodon" },
+	{ icon: faGithub, href: INFO.socials.github, label: "GitHub" },
+	{ icon: faLinkedin, href: INFO.socials.linkedin, label: "LinkedIn" },
+	{ icon: faInstagram, href: INFO.socials.instagram, label: "Instagram" },
+	{ icon: faEnvelope, href: `mailto:${INFO.main.email}`, label: INFO.main.email },
+];
 
-			<div className="social">
-				<a href={INFO.socials.bluesky} target="_blank" rel="noreferrer">
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faBluesky}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on Bluesky</div>
-				</a>
-			</div>
-
-			<div className="social">
-				<a href={INFO.socials.github} target="_blank" rel="noreferrer">
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faGithub}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on GitHub</div>
-				</a>
-			</div>
-
-			<div className="social">
+/** Social links: an icon row, or with `labels` a list of icon and name. */
+const Socials = ({ labels = false }) => (
+	<ul className={labels ? "socials socials-list" : "socials socials-row"}>
+		{SOCIALS.map((social) => (
+			<li key={social.label}>
 				<a
-					href={INFO.socials.linkedin}
+					href={social.href}
 					target="_blank"
 					rel="noreferrer"
+					aria-label={labels ? undefined : social.label}
 				>
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faLinkedin}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on LinkedIn</div>
+					<FontAwesomeIcon icon={social.icon} className="socials-icon" />
+					{labels && <span>{social.label}</span>}
 				</a>
-			</div>
-
-			<div className="social">
-				<a
-					href={INFO.socials.instagram}
-					target="_blank"
-					rel="noreferrer"
-				>
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faInstagram}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on Instagram</div>
-				</a>
-			</div>
-
-			<div className="social">
-				<a href={INFO.socials.mastodon} target="_blank" rel="noreferrer">
-					<div className="social-icon">
-						<FontAwesomeIcon
-							icon={faMastodon}
-							className="social-icon"
-						/>
-					</div>
-					<div className="social-text">Follow on Mastodon</div>
-				</a>
-			</div>
-
-
-			<div className="email">
-				<div className="email-wrapper">
-					<a
-						href={`mailto:${INFO.main.email}`}
-						target="_blank"
-						rel="noreferrer"
-					>
-						<div className="social-icon">
-							<FontAwesomeIcon icon={faEnvelope} />
-						</div>
-
-						<div className="social-text">{INFO.main.email}</div>
-					</a>
-				</div>
-			</div>
-		</div>
-	);
-};
+			</li>
+		))}
+	</ul>
+);
 
 export default Socials;

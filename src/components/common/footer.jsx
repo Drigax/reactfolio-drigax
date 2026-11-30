@@ -3,38 +3,19 @@ import { Link } from "react-router-dom";
 
 import "./styles/footer.css";
 
-const Footer = () => {
-	return (
-		<React.Fragment>
-			<div className="footer">
-				<div className="footer-links">
-					<ul className="footer-nav-link-list">
-						<li className="footer-nav-link-item">
-							<Link to="/">Home</Link>
-						</li>
-						<li className="footer-nav-link-item">
-							<Link to="/about">About</Link>
-						</li>
-						<li className="footer-nav-link-item">
-							<Link to="/projects">Projects</Link>
-						</li>
-						<li className="footer-nav-link-item">
-							<Link to="/articles">Articles</Link>
-						</li>
-						<li className="footer-nav-link-item">
-							<Link to="/contact">Contact</Link>
-						</li>
-					</ul>
-				</div>
-
-				<div className="footer-credits">
-					<div className="footer-credits-text">
-						© 2025 Nicholas Barlow. All Rights Reserved.
-					</div>
-				</div>
-			</div>
-		</React.Fragment>
-	);
-};
+const Footer = () => (
+	<footer className="footer">
+		<nav className="footer-links" aria-label="Footer">
+			<Link to="/">Home</Link>
+			<Link to="/about">About</Link>
+			<Link to="/projects">Projects</Link>
+			<Link to="/articles">Articles</Link>
+			<Link to="/contact">Contact</Link>
+		</nav>
+		<div className="footer-credits">
+			© {new Date().getFullYear()} Nicholas Barlow. All Rights Reserved.
+		</div>
+	</footer>
+);
 
 export default Footer;

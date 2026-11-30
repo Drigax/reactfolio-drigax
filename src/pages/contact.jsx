@@ -1,9 +1,7 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Helmet } from "react-helmet";
 
-import NavBar from "../components/common/navBar";
-import Footer from "../components/common/footer";
-import Logo from "../components/common/logo";
+import Layout from "../components/common/layout";
 import Socials from "../components/about/socials";
 import OpenGraphMeta from "../components/openGraph/openGraphMeta";
 
@@ -13,10 +11,6 @@ import SEO from "../data/seo";
 import "./styles/contact.css";
 
 const Contact = () => {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
 	const currentSEO = SEO.find((item) => item.page === "contact");
 
 	return (
@@ -24,10 +18,7 @@ const Contact = () => {
 			<Helmet>
 				<title>{`Contact | ${INFO.main.title}`}</title>
 				<meta name="description" content={currentSEO.description} />
-				<meta
-					name="keywords"
-					content={currentSEO.keywords.join(", ")}
-				/>
+				<meta name="keywords" content={currentSEO.keywords.join(", ")} />
 			</Helmet>
 
 			<OpenGraphMeta
@@ -38,36 +29,17 @@ const Contact = () => {
 				siteName={`${INFO.main.sitename}`}
 			/>
 
-			<div className="page-content">
-				<NavBar active="contact" />
-				<div className="content-wrapper">
-					<div className="contact-logo-container">
-						<div className="contact-logo">
-							<Logo width={46} />
-						</div>
-					</div>
-
-					<div className="contact-container">
-						<div className="title contact-title">
-							{INFO.contact.title}
-						</div>
-
-						<div className="contact-content">
-							{INFO.contact.content}	
-						</div>
-					</div>
-
-					<div className="socials-container">
-						<div className="contact-socials">
-							<Socials />
-						</div>
-					</div>
-
-					<div className="page-footer">
-						<Footer />
-					</div>
+			<Layout active="contact">
+				<div className="contact">
+					<section className="panel accent-mint">
+						<h1 className="title">{INFO.contact.title}</h1>
+						<div className="subtitle">{INFO.contact.content}</div>
+					</section>
+					<aside className="panel accent-green">
+						<Socials labels />
+					</aside>
 				</div>
-			</div>
+			</Layout>
 		</React.Fragment>
 	);
 };

@@ -1,9 +1,7 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Helmet } from "react-helmet";
 
-import NavBar from "../components/common/navBar";
-import Footer from "../components/common/footer";
-import Logo from "../components/common/logo";
+import Layout from "../components/common/layout";
 import Socials from "../components/about/socials";
 import OpenGraphMeta from "../components/openGraph/openGraphMeta";
 
@@ -13,10 +11,6 @@ import SEO from "../data/seo";
 import "./styles/about.css";
 
 const About = () => {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
 	const currentSEO = SEO.find((item) => item.page === "about");
 
 	return (
@@ -24,10 +18,7 @@ const About = () => {
 			<Helmet>
 				<title>{`About | ${INFO.main.title}`}</title>
 				<meta name="description" content={currentSEO.description} />
-				<meta
-					name="keywords"
-					content={currentSEO.keywords.join(", ")}
-				/>
+				<meta name="keywords" content={currentSEO.keywords.join(", ")} />
 			</Helmet>
 			<OpenGraphMeta
 				title={`About | ${INFO.main.title}`}
@@ -37,52 +28,27 @@ const About = () => {
 				siteName={`${INFO.main.sitename}`}
 			/>
 
-			<div className="page-content">
-				<NavBar active="about" />
-				<div className="content-wrapper">
-					<div className="about-logo-container">
-						<div className="about-logo">
-							<Logo width={46} />
+			<Layout active="about">
+				<div className="about">
+					<section className="panel accent-blue about-main">
+						<h1 className="title">{INFO.about.title}</h1>
+						<p className="subtitle">{INFO.about.description}</p>
+						<p className="subtitle">
+							{INFO.about.studio.text}{" "}
+							<a href={INFO.about.studio.link} target="_blank" rel="noreferrer">
+								{INFO.about.studio.linkText}
+							</a>
+						</p>
+					</section>
+
+					<aside className="about-side">
+						<img src={INFO.main.logo} alt="Portrait of Nicholas Barlow" className="about-portrait" />
+						<div className="panel accent-pink">
+							<Socials labels />
 						</div>
-					</div>
-
-					<div className="about-container">
-						<div className="about-main">
-							<div className="about-right-side">
-								<div className="title about-title">
-									{INFO.about.title}
-								</div>
-
-								<div className="subtitle about-subtitle">
-									{INFO.about.description}
-								</div>
-							</div>
-
-							<div className="about-left-side">
-								<div className="about-image-container">
-									<div className="about-image-wrapper">
-										<img
-											src="about.jpg"
-											alt="about"
-											className="about-image"
-										/>
-									</div>
-								</div>
-
-								<div className="about-socials">
-									<Socials />
-								</div>
-							</div>
-						</div>
-						<div className="about-socials-mobile">
-							<Socials />
-						</div>
-					</div>
-					<div className="page-footer">
-						<Footer />
-					</div>
+					</aside>
 				</div>
-			</div>
+			</Layout>
 		</React.Fragment>
 	);
 };

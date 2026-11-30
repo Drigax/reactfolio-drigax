@@ -1,16 +1,17 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import styled from "styled-components";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 
-import NavBar from "../components/common/navBar";
-import Footer from "../components/common/footer";
-import Logo from "../components/common/logo";
+import Layout from "../components/common/layout";
 import OpenGraphMeta from "../components/openGraph/openGraphMeta";
+import Notfound from "./404";
 
 import INFO from "../data/user";
 import SEO from "../data/seo";
-import myArticles from "../data/articles";
+import ARTICLES_DATA from "../data/articles";
 
 import "./styles/readArticle.css";
 
@@ -18,76 +19,51 @@ let ArticleStyle = styled.div``;
 
 const ReadArticle = () => {
 	const navigate = useNavigate();
-	let { slug } = useParams();
+	const { slug } = useParams();
 
-	const article = myArticles[slug - 1];
+	const article = ARTICLES_DATA.articles[Number(slug) - 1];
 	const currentSEO = SEO.find((item) => item.page === "articles");
 
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, [article]);
+	if (!article) {
+		return <Notfound />;
+	}
 
 	ArticleStyle = styled.div`
-		${article().style}
+		${article.style}
 	`;
 
 	return (
 		<React.Fragment>
 			<Helmet>
-				<title>{`${article().title} | ${INFO.main.title}`}</title>
-				<meta name="description" content={article().description} />
-				<meta name="keywords" content={article().keywords.join(", ")} />
+				<title>{`${article.title} | ${INFO.main.title}`}</title>
+				<meta name="description" content={article.description} />
+				<meta name="keywords" content={(article.keywords || []).join(", ")} />
 			</Helmet>
 
 			<OpenGraphMeta
-				title={`${article().title} | ${INFO.main.title}`}
+				title={`${article.title} | ${INFO.main.title}`}
 				description={currentSEO.description}
-				url={`${INFO.main.url}/${article().url}`}
+				url={`${INFO.main.url}/article/${slug}`}
 				image={`${INFO.main.url}/${INFO.main.logo}`}
 				siteName={`${INFO.main.sitename}`}
 			/>
 
-			<div className="page-content">
-				<NavBar />
-
-				<div className="content-wrapper">
-					<div className="read-article-logo-container">
-						<div className="read-article-logo">
-							<Logo width={46} />
-						</div>
+			<Layout active="articles">
+				<article className="panel accent-mint read-article">
+					<button
+						type="button"
+						className="read-article-back"
+						onClick={() => navigate(-1)}
+					>
+						<FontAwesomeIcon icon={faArrowLeft} /> Back
+					</button>
+					<div className="read-article-date">{article.date}</div>
+					<h1 className="title">{article.title}</h1>
+					<div className="read-article-body">
+						<ArticleStyle>{article.body}</ArticleStyle>
 					</div>
-
-					<div className="read-article-container">
-						<div className="read-article-back">
-							<img
-								src="../back-button.png"
-								alt="back"
-								className="read-article-back-button"
-								onClick={() => navigate(-1)}
-							/>
-						</div>
-
-						<div className="read-article-wrapper">
-							<div className="read-article-date-container">
-								<div className="read-article-date">
-									{article().date}
-								</div>
-							</div>
-
-							<div className="title read-article-title">
-								{article().title}
-							</div>
-
-							<div className="read-article-body">
-								<ArticleStyle>{article().body}</ArticleStyle>
-							</div>
-						</div>
-					</div>
-					<div className="page-footer">
-						<Footer />
-					</div>
-				</div>
-			</div>
+				</article>
+			</Layout>
 		</React.Fragment>
 	);
 };

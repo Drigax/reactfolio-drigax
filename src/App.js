@@ -9,6 +9,7 @@ import Articles from "./pages/articles";
 import ReadArticle from "./pages/readArticle";
 import Contact from "./pages/contact";
 import Notfound from "./pages/404";
+import Showreel from "./components/showreel/showreel";
 
 import { TRACKING_ID } from "./data/tracking";
 import "./app.css";
@@ -22,6 +23,7 @@ function App() {
 
 	return (
 		<div className="App">
+			<Showreel />
 			<Routes>
 				<Route path="/" element={<Homepage />} />
 				<Route path="/about" element={<About />} />

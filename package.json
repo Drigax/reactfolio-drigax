@@ -29,6 +29,7 @@
 	},
 	"scripts": {
 		"start": "react-scripts start",
+		"showreel": "python3 tools/encode-showreel.py",
 		"build": "react-scripts build",
 		"test": "react-scripts test",
 		"eject": "react-scripts eject"

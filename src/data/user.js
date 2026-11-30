@@ -31,6 +31,11 @@ I am always looking for new opportunities to do cool stuff.`,
     title: 'I’m Nicholas Barlow. ',
     description:
         'I\'m a programmer suffering from an art habit. I\'m a creative that crafts software solutions. I have experience working on Operating sytsems, Linux-based multi-application IoT solutions, Real time rendering, Cross platform game development, and Network programming. Currently based in the Seattle Area.',
+    studio: {
+      text: 'I also run Cantankerous Creations, an independent game studio. Its first game is FeralGear, an online arena fighter starring animal mechs.',
+      linkText: 'Visit cantankerouscreations.net',
+      link: 'https://cantankerouscreations.net/',
+    },
   },
 
   articles: {
@@ -42,6 +47,24 @@ I am always looking for new opportunities to do cool stuff.`,
   },
 
   projects: [
+    {
+      title: 'FeralGear',
+      description:
+          'FeralGear is an online arena fighter starring animal mechs. Players field a tag team of Gears, tear opponents apart limb by limb, and fight 1v1 or 2v2 with rollback netcode. In alpha on PC, from Cantankerous Creations.',
+      logo: '/images/feralgear-mark-reversed.svg',
+      linkText: 'Sign Up for Playtests',
+      link: 'https://feralgeargame.com/',
+    },
+
+    {
+      title: 'Cantankerous Creations',
+      description:
+          'Cantankerous Creations is my independent game studio. The studio site introduces its games, starting with FeralGear, and how the studio works.',
+      logo: '/images/cranky-small.svg',
+      linkText: 'Visit Site',
+      link: 'https://cantankerouscreations.net/',
+    },
+
     {
       title: 'Rooftop Rampage',
       description:

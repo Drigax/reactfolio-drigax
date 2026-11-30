@@ -1,85 +1,64 @@
 import React from "react";
-import { faBriefcase } from "@fortawesome/free-solid-svg-icons";
-
-import Card from "../common/card";
 
 import "./styles/works.css";
 
-const Works = () => {
-	return (
-		<div className="works">
-			<Card
-				icon={faBriefcase}
-				title="Work"
-				body={
-					<div className="works-body">
-						<div className="work">
-							<img
-								src="/images/amazon-logo.png"
-								alt="amazon"
-								className="work-image"
-							/>
-							<div className="work-title">Amazon Leo</div>
-							<div className="work-subtitle">
-								Embedded Software Engineer
-							</div>
-							<div className="work-duration">2025 - Present</div>
-						</div>
-						<div className="work">
-							<img
-								src="/images/cantankerous-creations-logo.png"
-								alt="cantankerous creations, the greatest game studio in the world!"
-								className="work-image"
-							/>
-							<div className="work-title">Cantankerous Creations</div>
-							<div className="work-subtitle">
-								CEO
-							</div>
-							<div className="work-duration">2024 - Present</div>
-						</div>
-						<div className="work">
-							<img
-								src="/images/riot-games-logo.png"
-								alt="facebook"
-								className="work-image"
-							/>
-							<div className="work-title">Riot Games</div>
-							<div className="work-subtitle">
-								Senior Software Engineer
-							</div>
-							<div className="work-duration">2021 - 2024</div>
-						</div>
+const WORKS = [
+	{
+		image: "/images/amazon-logo.png",
+		company: "Amazon Leo",
+		title: "Embedded Software Engineer",
+		duration: "2025 - Present",
+	},
+	{
+		image: "/images/cantankerous-creations-logo.png",
+		company: "Cantankerous Creations",
+		link: "https://cantankerouscreations.net/",
+		title: "CEO",
+		duration: "2024 - Present",
+	},
+	{
+		image: "/images/riot-games-logo.png",
+		company: "Riot Games",
+		title: "Senior Software Engineer",
+		duration: "2021 - 2024",
+	},
+	{
+		image: "/images/microsoft-logo.png",
+		company: "Microsoft Corporation",
+		title: "Software Engineer",
+		duration: "2019 - 2021",
+	},
+	{
+		image: "/images/microsoft-logo.png",
+		company: "Microsoft Corporation",
+		title: "Associate Software Engineer",
+		duration: "2017 - 2019",
+	},
+];
 
-						<div className="work">
-							<img
-								src="/images/microsoft-logo.png"
-								alt="twitter"
-								className="work-image"
-							/>
-							<div className="work-title">Microsoft Corporation</div>
-							<div className="work-subtitle">
-								Software Engineer
-							</div>
-							<div className="work-duration">2019 - 2021</div>
+const Works = () => (
+	<div className="panel accent-green">
+		<ol className="works">
+			{WORKS.map((work) => (
+				<li className="work" key={`${work.company}-${work.title}`}>
+					<img src={work.image} alt="" className="work-image" />
+					<div className="work-text">
+						<div className="work-company">
+							{work.link ? (
+								<a href={work.link} target="_blank" rel="noreferrer">
+									{work.company}
+								</a>
+							) : (
+								work.company
+							)}
 						</div>
-						
-						<div className="work">
-							<img
-								src="/images/microsoft-logo.png"
-								alt="twitter"
-								className="work-image"
-							/>
-							<div className="work-title">Microsoft Corporation</div>
-							<div className="work-subtitle">
-								Associate Software Engineer
-							</div>
-							<div className="work-duration">2017 - 2019</div>
-						</div>
+						<div className="work-title">{work.title}</div>
 					</div>
-				}
-			/>
-		</div>
-	);
-};
+					<div className="work-duration">{work.duration}</div>
+				</li>
+			))}
+		</ol>
+	</div>
+);
 
 export default Works;

@@ -1,10 +1,9 @@
 import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import { faFaceSadTear } from "@fortawesome/free-regular-svg-icons";
 
-import NavBar from "../components/common/navBar";
-import Logo from "../components/common/logo";
+import Layout from "../components/common/layout";
 import OpenGraphMeta from "../components/openGraph/openGraphMeta";
 
 import INFO from "../data/user";
@@ -25,32 +24,20 @@ const Notfound = () => {
 				image={`${INFO.main.url}/${INFO.main.logo}`}
 				siteName={`${INFO.main.sitename}`}
 			/>
-			<div className="not-found page-content">
-				<NavBar />
-				<div className="content-wrapper">
-					<div className="notfound-logo-container">
-						<div className="projects-logo">
-							<Logo width={46} />
-						</div>
-					</div>
-					<div className="notfound-container">
-						<div className="notfound-message">
-							<div className="notfound-title">
-								Oops! <FontAwesomeIcon icon={faFaceSadTear} />
-							</div>
-							<div className="not-found-message">
-								Huh, I can't seem to find that page.
-								<br />
-								Your requested URL "{window.location.href}" was
-								not found on this server.
-							</div>
-							<a href="/" className="not-found-link">
-								Get me out of here!
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+			<Layout>
+				<section className="panel accent-pink notfound">
+					<h1 className="title">
+						Oops! <FontAwesomeIcon icon={faFaceSadTear} />
+					</h1>
+					<p className="subtitle">
+						Huh, I can't seem to find that page. Your requested URL "
+						{window.location.href}" was not found on this server.
+					</p>
+					<Link to="/" className="notfound-link">
+						Get me out of here!
+					</Link>
+				</section>
+			</Layout>
 		</React.Fragment>
 	);
 };

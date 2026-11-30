@@ -1,34 +1,24 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Helmet } from "react-helmet";
 
-import NavBar from "../components/common/navBar";
-import Footer from "../components/common/footer";
-import Logo from "../components/common/logo";
-import Article from "../components/articles/article";
+import Layout from "../components/common/layout";
+import ArticleCard from "../components/articles/articleCard";
 import OpenGraphMeta from "../components/openGraph/openGraphMeta";
 
 import INFO from "../data/user";
 import SEO from "../data/seo";
 import ARTICLES_DATA from "../data/articles";
 
-import "./styles/articles.css";
-
 const Articles = () => {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
 	const currentSEO = SEO.find((item) => item.page === "articles");
+	const articles = [...ARTICLES_DATA.articles].reverse();
 
 	return (
 		<React.Fragment>
 			<Helmet>
 				<title>{`Articles | ${INFO.main.title}`}</title>
 				<meta name="description" content={currentSEO.description} />
-				<meta
-					name="keywords"
-					content={currentSEO.keywords.join(", ")}
-				/>
+				<meta name="keywords" content={currentSEO.keywords.join(", ")} />
 			</Helmet>
 			<OpenGraphMeta
 				title={`Articles | ${INFO.main.title}`}
@@ -38,48 +28,25 @@ const Articles = () => {
 				siteName={`${INFO.main.sitename}`}
 			/>
 
-			<div className="page-content">
-				<NavBar active="articles" />
-				<div className="content-wrapper">
-					<div className="articles-logo-container">
-						<div className="articles-logo">
-							<Logo width={46} />
-						</div>
-					</div>
+			<Layout active="articles">
+				<section className="panel accent-pink">
+					<h1 className="title">{INFO.articles.title}</h1>
+					<p className="subtitle">{INFO.articles.description}</p>
+				</section>
 
-					<div className="articles-main-container">
-						<div className="title articles-title">
-							{INFO.articles.title}
-						</div>
-
-						<div className="subtitle articles-subtitle">
-							{INFO.articles.description}
-						</div>
-
-						<div className="articles-container">
-							<div className="articles-wrapper">
-								{ARTICLES_DATA.articles.map((article, index) => (
-									<div
-										className="articles-article"
-										key={(index + 1).toString()}
-									>
-										<Article
-											key={(index + 1).toString()}
-											date={article.date}
-											title={article.title}
-											description={article.description}
-											link={article.link }
-										/>
-									</div>
-								)).reverse()}
-							</div>
-						</div>
-					</div>
-					<div className="page-footer">
-						<Footer />
-					</div>
-				</div>
-			</div>
+				<section className="grid">
+					{articles.map((article, index) => (
+						<ArticleCard
+							key={article.title}
+							date={article.date}
+							title={article.title}
+							description={article.description}
+							link={article.link}
+							accent={index % 2 ? "accent-blue" : "accent-mint"}
+						/>
+					))}
+				</section>
+			</Layout>
 		</React.Fragment>
 	);
 };

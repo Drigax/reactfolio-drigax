@@ -1,26 +1,56 @@
+/*
+ * Colors come in two layers:
+ *   1. Palette: the site's colors. Only this block names hex values.
+ *   2. Roles: what each color is used for. Rules read roles; an accent-* class
+ *      on a panel picks its border and glow color.
+ */
 :root {
-	/* ------- colors ------- */
-	--background-color: #313131;
-	--foreground-color: #484848;
-	--border-color: #252525;
-	--primary-color: #27272a;
-	--secondary-color: #65656d;
-	--tertiary-color: #acacb4;
-	--quaternary-color: #ddfcad;
-	--link-color: #19cf37;
-	--nav-active-color: #17bb32;
+	/* ------- palette ------- */
+	--ink: #161618;
+	--charcoal: #27272a;
+	--graphite: #313131;
+	--smoke: #484848;
+	--slate: #65656d;
+	--silver: #acacb4;
+	--paper: #f4f4f5;
+	--mint: #ddfcad;
+	--green: #19cf37;
+	--green-deep: #17bb32;
+	--cap-blue: #5670a3;
+	--cap-pink: #c87487;
+	/* ----------------------- */
 
-	--white-color: #f4f4f5;
+	/* ------- roles ------- */
+	--background-color: var(--graphite);
+	--panel-bg: var(--charcoal);
+	--panel-dots: rgba(244, 244, 245, 0.05);
+	--panel-shadow: var(--ink);
+	--chip-bg: var(--mint);
+	--chip-text: var(--ink);
+	--accent: var(--mint);
+
 	--primary-text-color: #fefeff;
-	--secondary-text-color: #f4f4f5;
-	--tertiary-text-color: #ededf0;
-	--primary-text-color-hover : #141414;
-	--secondary-text-color-hover: #202020;
-	--link-color-hover: #17bb32;
-	/* ---------------------- */
+	--secondary-text-color: var(--paper);
+	--tertiary-text-color: #d4d4d8;
+	--muted-text-color: var(--silver);
+	--link-color: var(--green);
+	--link-color-hover: var(--mint);
+	--nav-active-color: var(--green);
+
+	--primary-color: var(--charcoal);
+	--secondary-color: var(--slate);
+	--tertiary-color: var(--silver);
+	--quaternary-color: var(--mint);
+	/* --------------------- */
 
 	/* ------- fonts ------- */
 	--primary-font: "Heebo", sans-serif;
 	--secondary-font: "Roboto", sans-serif;
 	/* --------------------- */
 }
+
+.accent-mint { --accent: var(--mint); }
+.accent-green { --accent: var(--green); }
+.accent-blue { --accent: var(--cap-blue); }
+.accent-pink { --accent: var(--cap-pink); }
+.accent-silver { --accent: var(--silver); }

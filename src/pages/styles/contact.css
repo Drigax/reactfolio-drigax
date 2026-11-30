@@ -1,48 +1,14 @@
-.contact-logo-container {
-	display: flex;
-	justify-content: left;
-	padding-top: 25px;
+@import "../../data/styles.css";
+
+.contact {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: clamp(1.75rem, 4vw, 3rem);
+	align-items: start;
 }
 
-.contact-logo {
-	display: flex;
-	position: fixed;
-	border: 1px solid white;
-	border-radius: 50%;
-	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
-	top: 4vh;
-}
-
-.contact-title {
-	width: 100% !important;
-	color: var(--white-color);
-}
-
-.contact-content {
-	width: 100% !important;
-	color: var(--primary-text-color);
-	font-size: 18px;
-	padding-top: 48px;
-	padding-left: 24px;
-	white-space: pre-wrap;
-}
-
-.contact-container {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-around;
-	margin-top: 120px;
-}
-
-
-.socials-container {
-	display: flex;
-	flex-direction: column;
-	margin-top: 80px;
-}
-
-.contact-socials {
-	display: flex;
-	justify-content: flex-start;
-	align-items: center;
+@media (max-width: 800px) {
+	.contact {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
