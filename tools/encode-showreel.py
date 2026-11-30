@@ -77,8 +77,11 @@ def fingerprint(master, sidecar):
 
 
 def rendition_widths(source_width):
+    """Ladder widths up to the source, plus the source width when it falls between rungs."""
     widths = [w for w in WIDTHS if w <= source_width]
-    return widths or [source_width]
+    if not widths or (widths[-1] < source_width and source_width < WIDTHS[-1]):
+        widths.append(source_width)
+    return widths
 
 
 def encode_video(master, out_dir, widths, poster_at):
@@ -88,9 +91,6 @@ def encode_video(master, out_dir, widths, poster_at):
              "-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0", "-row-mt", "1",
              "-deadline", "good", "-cpu-used", "2", "-pix_fmt", "yuv420p",
              str(out_dir / f"{w}.webm")])
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(master), "-an", "-vf", scale,
-             "-c:v", "libx264", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p",
-             "-movflags", "+faststart", str(out_dir / f"{w}.mp4")])
     run(["ffmpeg", "-y", "-v", "error", "-ss", str(poster_at), "-i", str(master),
          "-frames:v", "1", "-vf", f"scale={min(POSTER_WIDTH, widths[-1])}:-2",
          "-q:v", "4", str(out_dir / "poster.jpg")])
@@ -110,7 +110,7 @@ def build_entry(master, sidecar, kind, width, height, duration):
     base = f"/showreel/{item_id}"
     widths = rendition_widths(width)
     if kind == "video":
-        sources = [{"width": w, "webm": f"{base}/{w}.webm", "mp4": f"{base}/{w}.mp4"} for w in widths]
+        sources = [{"width": w, "webm": f"{base}/{w}.webm"} for w in widths]
     else:
         sources = [{"width": w, "webp": f"{base}/{w}.webp"} for w in widths]
     entry = {

@@ -51,19 +51,20 @@
 	text-transform: uppercase;
 }
 
-.showreel-toggle {
+.showreel-button {
 	display: grid;
 	place-items: center;
 	width: 2.4rem;
 	border: 0;
+	border-right: 2px solid var(--ink);
 	background: var(--green);
 	color: var(--ink);
 	font-size: 0.9rem;
 	cursor: pointer;
 }
 
-.showreel-toggle:hover,
-.showreel-toggle:focus-visible {
+.showreel-button:hover,
+.showreel-button:focus-visible {
 	background: var(--mint);
 	outline: none;
 }

@@ -24,12 +24,23 @@ export function nextIndex(index, count) {
 	return count === 0 ? 0 : (index + 1) % count;
 }
 
+export function prevIndex(index, count) {
+	return count === 0 ? 0 : (index - 1 + count) % count;
+}
+
 export function prefersReducedMotion() {
 	return (
 		typeof window !== "undefined" &&
 		typeof window.matchMedia === "function" &&
 		window.matchMedia("(prefers-reduced-motion: reduce)").matches
 	);
+}
+
+/** True when the browser reports it can play VP9 in WebM, the only video format the showreel ships. */
+export function canPlayWebm() {
+	if (typeof document === "undefined") return false;
+	const probe = document.createElement("video");
+	return typeof probe.canPlayType === "function" && probe.canPlayType('video/webm; codecs="vp9"') !== "";
 }
 
 export function prefersSaveData() {

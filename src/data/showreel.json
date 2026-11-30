@@ -11,20 +11,106 @@
 		"sources": [
 			{
 				"width": 640,
-				"webm": "/showreel/01-rainbow-cascade/640.webm",
-				"mp4": "/showreel/01-rainbow-cascade/640.mp4"
+				"webm": "/showreel/01-rainbow-cascade/640.webm"
 			},
 			{
 				"width": 1280,
-				"webm": "/showreel/01-rainbow-cascade/1280.webm",
-				"mp4": "/showreel/01-rainbow-cascade/1280.mp4"
+				"webm": "/showreel/01-rainbow-cascade/1280.webm"
 			},
 			{
 				"width": 1920,
-				"webm": "/showreel/01-rainbow-cascade/1920.webm",
-				"mp4": "/showreel/01-rainbow-cascade/1920.mp4"
+				"webm": "/showreel/01-rainbow-cascade/1920.webm"
 			}
 		],
 		"duration": 4.0
+	},
+	{
+		"id": "02-RooftopRampage",
+		"type": "video",
+		"title": "Rooftop Rampage",
+		"hold": 8,
+		"focus": "60% 50%",
+		"width": 1920,
+		"height": 1080,
+		"poster": "/showreel/02-RooftopRampage/poster.jpg",
+		"sources": [
+			{
+				"width": 640,
+				"webm": "/showreel/02-RooftopRampage/640.webm"
+			},
+			{
+				"width": 1280,
+				"webm": "/showreel/02-RooftopRampage/1280.webm"
+			},
+			{
+				"width": 1920,
+				"webm": "/showreel/02-RooftopRampage/1920.webm"
+			}
+		],
+		"duration": 11.0,
+		"link": "https://drigax.github.io/RooftopRampage/"
+	},
+	{
+		"id": "03-TheBoyWalkRun",
+		"type": "video",
+		"title": "The Boy",
+		"hold": 8,
+		"focus": "50% 50%",
+		"width": 540,
+		"height": 540,
+		"poster": "/showreel/03-TheBoyWalkRun/poster.jpg",
+		"sources": [
+			{
+				"width": 540,
+				"webm": "/showreel/03-TheBoyWalkRun/540.webm"
+			}
+		],
+		"duration": 16.667
+	},
+	{
+		"id": "04-MapleIVCustom",
+		"type": "video",
+		"title": "Maple IV CFS",
+		"hold": 8,
+		"focus": "50% 50%",
+		"width": 1920,
+		"height": 1080,
+		"poster": "/showreel/04-MapleIVCustom/poster.jpg",
+		"sources": [
+			{
+				"width": 640,
+				"webm": "/showreel/04-MapleIVCustom/640.webm"
+			},
+			{
+				"width": 1280,
+				"webm": "/showreel/04-MapleIVCustom/1280.webm"
+			},
+			{
+				"width": 1920,
+				"webm": "/showreel/04-MapleIVCustom/1920.webm"
+			}
+		],
+		"duration": 16.0
+	},
+	{
+		"id": "05-BunsOutGunsOut",
+		"type": "video",
+		"title": "Buns Out Guns Out",
+		"hold": 8,
+		"focus": "50% 60%",
+		"width": 1080,
+		"height": 1920,
+		"poster": "/showreel/05-BunsOutGunsOut/poster.jpg",
+		"sources": [
+			{
+				"width": 640,
+				"webm": "/showreel/05-BunsOutGunsOut/640.webm"
+			},
+			{
+				"width": 1080,
+				"webm": "/showreel/05-BunsOutGunsOut/1080.webm"
+			}
+		],
+		"duration": 8.0
 	}
 ]

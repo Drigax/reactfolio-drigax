@@ -14,7 +14,7 @@ test.each(SHOWREEL.map((item) => [item.id, item]))('%s has every file it referen
 	expect(exists(item.poster)).toBe(true);
 	expect(item.sources.length).toBeGreaterThan(0);
 	for (const source of item.sources) {
-		const files = item.type === 'video' ? [source.webm, source.mp4] : [source.webp];
+		const files = item.type === 'video' ? [source.webm] : [source.webp];
 		for (const file of files) {
 			expect(exists(file)).toBe(true);
 		}

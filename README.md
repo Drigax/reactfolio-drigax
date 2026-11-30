@@ -37,10 +37,10 @@ Every page scrolls over a full-viewport showreel that plays the manifest in orde
    | `focus` | `"50% 50%"` | CSS `object-position`: which part of the frame survives cropping |
    | `posterAt` | `0` | Seconds into a video to take the poster frame |
 
-3. Run `npm run showreel`. It encodes renditions 640, 1280 and 1920 px wide (no wider than the master) as VP9 WebM, H.264 MP4 or WebP, plus a 640 px JPEG poster, and rewrites `src/data/showreel.json`. Masters whose content and sidecar are unchanged are skipped; `--force` re-encodes all of them. Removing a master removes its renditions on the next run.
+3. Run `npm run showreel`. It encodes renditions 640, 1280 and 1920 px wide that are no wider than the master, plus one at the master's own width when it falls between those (a 1080 px master gets 640 and 1080), as VP9 WebM (WebP for stills), plus a 640 px JPEG poster, and rewrites `src/data/showreel.json`. Masters whose content and sidecar are unchanged are skipped; `--force` re-encodes all of them. Removing a master removes its renditions on the next run.
 4. Commit the master, the sidecar, `media/showreel/.stamps/`, `public/showreel/` and `src/data/showreel.json`.
 
-The encoder needs `ffmpeg` and `ffprobe` with libvpx-vp9, libx264 and libwebp.
+The encoder needs `ffmpeg` and `ffprobe` with libvpx-vp9 and libwebp.
 
 ### Playback
 
@@ -50,6 +50,7 @@ The encoder needs `ffmpeg` and `ffprobe` with libvpx-vp9, libx264 and libwebp.
 | Rendition | The smallest width that covers the viewport at the device pixel ratio, capped at 2x |
 | `prefers-reduced-motion` | Starts paused on the poster |
 | Save-Data | Smallest rendition; posters only, cycling on each item's `hold` |
+| No VP9 WebM support, or a video fails to load | Posters only for those items, cycling on each item's `hold` |
 | Tab hidden | Paused until visible |
 
 The pause button is always on screen, bottom right.

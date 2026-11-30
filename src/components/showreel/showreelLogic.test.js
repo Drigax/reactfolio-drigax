@@ -1,4 +1,4 @@
-import { nextIndex, pickSource, shouldReplay } from './showreelLogic';
+import { nextIndex, pickSource, prevIndex, shouldReplay } from './showreelLogic';
 
 const SOURCES = [{ width: 1920 }, { width: 640 }, { width: 1280 }];
 const SQUARE = { width: 1920, height: 1920 };
@@ -35,4 +35,10 @@ test('nextIndex wraps to the first item', () => {
 	expect(nextIndex(0, 3)).toBe(1);
 	expect(nextIndex(2, 3)).toBe(0);
 	expect(nextIndex(0, 0)).toBe(0);
+});
+
+test('prevIndex wraps to the last item', () => {
+	expect(prevIndex(1, 3)).toBe(0);
+	expect(prevIndex(0, 3)).toBe(2);
+	expect(prevIndex(0, 0)).toBe(0);
 });

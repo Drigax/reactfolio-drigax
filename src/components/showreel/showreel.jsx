@@ -1,11 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPause, faPlay } from "@fortawesome/free-solid-svg-icons";
+import {
+	faBackwardStep,
+	faForwardStep,
+	faPause,
+	faPlay,
+} from "@fortawesome/free-solid-svg-icons";
 
 import SHOWREEL from "../../data/showreel.json";
 import {
+	canPlayWebm,
 	nextIndex,
 	pickSource,
+	prevIndex,
 	prefersReducedMotion,
 	prefersSaveData,
 	shouldReplay,
@@ -16,10 +23,12 @@ import "./styles/showreel.css";
 /**
  * Full-viewport background that plays the showreel manifest in order and
  * loops. Each item shows its poster at once; video loads after the page's
- * `load` event. A video shorter than its `hold` replays until `hold` seconds
+ * `load` event. Video ships as VP9 WebM only: a browser that cannot play it,
+ * or fails to load a file, steps through posters on each item's `hold`. A video shorter than its `hold` replays until `hold` seconds
  * have played; an image stays up for `hold` seconds. Playback starts paused
  * under `prefers-reduced-motion`, shows posters only under Save-Data, and
- * stops while the tab is hidden.
+ * stops while the tab is hidden. Previous and next buttons jump between
+ * items without changing the paused state.
  */
 const Showreel = ({ items = SHOWREEL }) => {
 	const [index, setIndex] = useState(0);
@@ -33,6 +42,8 @@ const Showreel = ({ items = SHOWREEL }) => {
 	const videoRef = useRef(null);
 	const playedRef = useRef(0);
 	const saveData = useMemo(prefersSaveData, []);
+	const webm = useMemo(canPlayWebm, []);
+	const [failed, setFailed] = useState(false);
 
 	const count = items.length;
 	const item = count > 0 ? items[index % count] : null;
@@ -65,14 +76,17 @@ const Showreel = ({ items = SHOWREEL }) => {
 		return () => document.removeEventListener("visibilitychange", onVisibility);
 	}, []);
 
-	const advance = () => {
+	const goTo = (step) => {
 		playedRef.current = 0;
 		setMediaReady(false);
-		setIndex((i) => nextIndex(i, count));
+		setFailed(false);
+		setIndex(step);
 	};
 
+	const advance = () => goTo((i) => nextIndex(i, count));
+
 	const showVideo = Boolean(
-		item && item.type === "video" && !saveData && pageLoaded && activated
+		item && item.type === "video" && webm && !failed && !saveData && pageLoaded && activated
 	);
 
 	// Images, and every item under Save-Data, advance on a timer.
@@ -158,22 +172,45 @@ const Showreel = ({ items = SHOWREEL }) => {
 						onPlaying={() => setMediaReady(true)}
 						onEnded={onEnded}
 					>
-						<source src={source.webm} type="video/webm" />
-						<source src={source.mp4} type="video/mp4" />
+						<source
+							src={source.webm}
+							type="video/webm"
+							onError={() => setFailed(true)}
+						/>
 					</video>
 				)}
 			</div>
 
 			<div className="showreel-controls">
+				{count > 1 && (
+					<button
+						type="button"
+						className="showreel-button"
+						onClick={() => goTo((i) => prevIndex(i, count))}
+						aria-label="Previous showreel item"
+					>
+						<FontAwesomeIcon icon={faBackwardStep} />
+					</button>
+				)}
 				<button
 					type="button"
-					className="showreel-toggle"
+					className="showreel-button showreel-toggle"
 					onClick={togglePaused}
 					aria-pressed={paused}
 					aria-label={paused ? "Play background showreel" : "Pause background showreel"}
 				>
 					<FontAwesomeIcon icon={paused ? faPlay : faPause} />
 				</button>
+				{count > 1 && (
+					<button
+						type="button"
+						className="showreel-button"
+						onClick={advance}
+						aria-label="Next showreel item"
+					>
+						<FontAwesomeIcon icon={faForwardStep} />
+					</button>
+				)}
 				<div className="showreel-caption">
 					{item.link ? (
 						<a href={item.link} target="_blank" rel="noreferrer">

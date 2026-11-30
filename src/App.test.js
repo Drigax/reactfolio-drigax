@@ -1,9 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 import App from './App';
 import INFO from './data/user';
 import ARTICLES_DATA from './data/articles';
+import SHOWREEL from './data/showreel.json';
 
 const renderAt = (path) =>
 	render(
@@ -42,4 +43,35 @@ test('the showreel pause button toggles', () => {
 	const button = screen.getByRole('button', { name: 'Pause background showreel' });
 	fireEvent.click(button);
 	expect(screen.getByRole('button', { name: 'Play background showreel' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the showreel previous and next buttons step through items and wrap', () => {
+	renderAt('/');
+	const count = SHOWREEL.length;
+	const counter = () => document.querySelector('.showreel-count').textContent;
+	const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next showreel item' }));
+	const prev = () => fireEvent.click(screen.getByRole('button', { name: 'Previous showreel item' }));
+	expect(counter()).toBe(`1/${count}`);
+	next();
+	expect(counter()).toBe(`2/${count}`);
+	prev();
+	prev();
+	expect(counter()).toBe(`${count}/${count}`);
+	next();
+	expect(counter()).toBe(`1/${count}`);
+});
+
+test('without WebM support the showreel advances on each item\'s hold', () => {
+	jest.useFakeTimers();
+	try {
+		renderAt('/');
+		const counter = () => document.querySelector('.showreel-count').textContent;
+		expect(counter()).toBe(`1/${SHOWREEL.length}`);
+		act(() => {
+			jest.advanceTimersByTime(SHOWREEL[0].hold * 1000);
+		});
+		expect(counter()).toBe(`2/${SHOWREEL.length}`);
+	} finally {
+		jest.useRealTimers();
+	}
 });
