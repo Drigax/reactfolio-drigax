@@ -60,7 +60,7 @@ I am always looking for new opportunities to do cool stuff.`,
       title: 'Cantankerous Creations',
       description:
           'Cantankerous Creations is my independent game studio. The studio site introduces its games, starting with FeralGear, and how the studio works.',
-      logo: '/images/cranky-small.svg',
+      logo: '/images/cranky-small-antenna-ears.svg',
       linkText: 'Visit Site',
       link: 'https://cantankerouscreations.net/',
     },
